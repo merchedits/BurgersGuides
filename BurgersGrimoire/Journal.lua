@@ -663,7 +663,7 @@ local function moonwell(f)
     badge:SetTexture("Interface\\Icons\\INV_Misc_Book_04")
     badge:SetTexCoord(.06,.94,.06,.94)
     local name=text(f,"GameFontNormalLarge",70,10,225,39)
-    name:SetText("Burger's Grimoire")
+    name:SetText(G.title)
     name:SetTextColor(.97,.85,.60)
 end
 -- Equipment and the character pane refresh separately. A temporary buff

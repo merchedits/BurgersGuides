@@ -10,7 +10,7 @@ G.amber="|cffffaf65"
 G.grey="|cffacbccb"
 G.purple="|cffe1a6ff"
 G.endc="|r"
-function G.say(msg) DEFAULT_CHAT_FRAME:AddMessage(G.gold.."Grimoire|r  "..msg) end
+function G.say(msg) DEFAULT_CHAT_FRAME:AddMessage(G.gold..G.title.."|r  "..msg) end
 function G.count(id,bank)
     if C_Item and C_Item.GetItemCount then
         -- Shared supplies can reduce a shopping list. Gear in the account

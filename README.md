@@ -1,6 +1,6 @@
 <img src="docs/icon.png" width="88" height="88" alt="" align="right">
 
-# Burger’s Grimoire
+# Burger’s Guides
 
 A level 60 gear journal for **WoW Forever**. Find a dungeon worth running, see what a boss can drop for your build and check which tier piece to keep for the next turn-in.
 
@@ -8,7 +8,9 @@ A level 60 gear journal for **WoW Forever**. Find a dungeon worth running, see w
 
 ## Getting started
 
-Use the WoW Forever version in the CurseForge app for automatic updates. If the listing is still awaiting approval, download [the 8.0.0 source](https://github.com/merchedits/BurgersGrimoire/archive/refs/tags/v8.0.0.zip) and copy **only the inner BurgersGrimoire folder** to `World of Warcraft/_forever_/Interface/AddOns/`. Restart the game. The folder directly inside AddOns should contain BurgersGrimoire.toc.
+The addon keeps its original `BurgersGrimoire` folder so WoW can find your saved settings. Leave that folder name unchanged when installing an update.
+
+Use the WoW Forever version in the CurseForge app for automatic updates. If the listing is still awaiting approval, download [the 8.0.0 source](https://github.com/merchedits/BurgersGuides/archive/refs/tags/v8.0.0.zip) and copy **only the inner BurgersGrimoire folder** to `World of Warcraft/_forever_/Interface/AddOns/`. Restart the game. The folder directly inside AddOns should contain BurgersGrimoire.toc.
 
 Click the purple tome on your minimap or type `/burger`. The journal detects your class and faction. Select **Change role** below your character where available. Visit your bank once so stored gear counts toward your progress.
 
@@ -39,7 +41,7 @@ Both Alliance and Horde have the same 20 profile choices across nine classes. Ch
 
 ## Reporting a problem
 
-[Open an issue](https://github.com/merchedits/BurgersGrimoire/issues) with your addon version, class, role, faction and the item or quest involved. For a ranking correction, include a link or an in-game tooltip if possible. Crop character names and chat out of screenshots.
+[Open an issue](https://github.com/merchedits/BurgersGuides/issues) with your addon version, class, role, faction and the item or quest involved. For a ranking correction, include a link or an in-game tooltip if possible. Crop character names and chat out of screenshots.
 
 ## Checking the source
 
@@ -55,7 +57,7 @@ LEGACY=1 sh tests/classes.sh
 
 ## Publishing an update
 
-On the official repository, pushing a higher version to `main` starts the [release checks](https://github.com/merchedits/BurgersGrimoire/actions/workflows/curseforge.yml). Update the version in the addon manifest and player guide, then include `docs/Changes-X.Y.Z.md` in the same push. Use the new three-part version in the filename. Keep the MIT notice in the player guide.
+On the official repository, pushing a higher version to `main` starts the [release checks](https://github.com/merchedits/BurgersGuides/actions/workflows/curseforge.yml). Update the version in the addon manifest and player guide, then include `docs/Changes-X.Y.Z.md` in the same push. Use the new three-part version in the filename. Keep the MIT notice in the player guide.
 
 After the tests pass, GitHub submits just the addon folder to CurseForge as a WoW Forever release. A successful submission creates a matching Git tag. CurseForge handles approval and delivery to players. A manual workflow run only checks the build and connection. It never publishes.
 
@@ -63,4 +65,4 @@ If a run failed during upload, check the CurseForge file list before rerunning i
 
 ## License
 
-Burger’s Grimoire, including version 8.0.0, is available under the [MIT License](LICENSE). Keep the copyright and license notice with copies and substantial portions of the addon. World of Warcraft and its in-game assets belong to their respective owners.
+Burger’s Guides, including version 8.0.0, is available under the [MIT License](LICENSE). Keep the copyright and license notice with copies and substantial portions of the addon. World of Warcraft and its in-game assets belong to their respective owners.

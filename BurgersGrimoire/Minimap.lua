@@ -58,7 +58,7 @@ function G.updateMinimap()
             local x=self:GetCenter()
             local left=x and x*self:GetEffectiveScale()<UIParent:GetWidth()*UIParent:GetEffectiveScale()/2
             GameTooltip:SetOwner(self,left and "ANCHOR_RIGHT" or "ANCHOR_LEFT")
-            GameTooltip:AddLine("Burger's Grimoire",1,.82,.46)
+            GameTooltip:AddLine(G.title,1,.82,.46)
             GameTooltip:AddLine("Left-click for the journal",1,1,1)
             GameTooltip:AddLine("Right-click for options  •  Drag to move",.84,.78,.67)
             GameTooltip:Show()

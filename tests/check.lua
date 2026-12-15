@@ -1004,7 +1004,7 @@ function TomTom:SetCrazyArrow(uid,distance,title)
     arrows[#arrows+1]={uid,distance,title}
 end
 function TomTom:AddWaypoint(map,x,y,opts)
-    assert(opts.from=="Burger's Grimoire" and not opts.persistent)
+    assert(opts.from=="Burger's Guides" and not opts.persistent)
     opts.arrivaldistance=opts.arrivaldistance or self.profile.arrow.arrival
     if self.pin then return self.pin end
     self.pin={map,x,y,title=opts.title}

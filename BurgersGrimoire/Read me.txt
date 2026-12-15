@@ -1,4 +1,4 @@
-BURGER'S GRIMOIRE  8.0.0  •  MOONWELL
+BURGER'S GUIDES  8.0.0  •  MOONWELL
 WoW Forever 1.60.1  •  Alliance and Horde  •  December 15, 2026
 
 INSTALL
@@ -6,7 +6,7 @@ INSTALL
 Close the game. Copy the BurgersGrimoire folder into
 World of Warcraft\_forever_\Interface\AddOns\
 Keep BurgersGrimoire.toc and the Lua files directly inside that folder.
-Restart WoW and enable Burger's Grimoire at character selection.
+Restart WoW and enable Burger's Guides at character selection.
 If you want prices, also enable the Forever version of Auctionator.
 
 FIRST LOGIN
@@ -178,12 +178,12 @@ Scan with Auctionator at the auction house. The journal and supported
 open tooltips refresh on scan updates. On older clients, hover again.
 If a material is missing, the average stays unknown. Prices two days old
 or with no date need a fresh scan. Hover your own copy in a bag to check
-binding. For random stats or uncertain matches, Grimoire leaves out the
+binding. For random stats or uncertain matches, the addon leaves out the
 intact price. Check listings with the same stats before deciding.
 Equipped, enchanted, priority and epic gear has no sale recommendation.
 Gear advice and Disenchant estimates work independently in
 Options. Turn off Auctionator prices to keep just the material odds and
-quantities. Grimoire shows the breakdown only on the main item tooltip.
+quantities. The addon shows the breakdown only on the main item tooltip.
 If two DE estimates appear, you can turn off Auctionator's disenchant
 tooltip while keeping its prices.
 
@@ -298,7 +298,7 @@ to wear.
 Shift-click an item to link it in chat.
 
 Keep four blue set pieces until you can equip three epic pieces together
-to preserve the class bonus. Wrists and waist do not count. Grimoire
+to preserve the class bonus. Wrists and waist do not count. The addon
 uses the 1.5s Blink reduction observed in game. Published
 Forever tooltips still list 2s. Check your spellbook for current effects.
 
@@ -310,7 +310,7 @@ There is no requirement to finish Tier 0.5 before starting Tier 1.
 Crafted tier armor counts toward the set and leaves the raid version on
 your list. You can equip one Artisan's Tier piece by default. At Revered
 with Guardians of Hyjal, buy and use the Rousing Seed Pod to wear two.
-Grimoire remembers using the pod or wearing two crafted pieces. If you
+The addon remembers using the pod or wearing two crafted pieces. If you
 already unlocked this, mark it on the pod's page under Reputations.
 
 WAYPOINTS

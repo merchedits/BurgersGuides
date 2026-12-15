@@ -708,7 +708,7 @@ local function detail(key,tab)
         if G.checkArtisan() then
             add(v,"Second slot unlocked","You're wearing two crafted "..profile.t1.." pieces.")
         else
-            add(v,"Rousing Seed Pod used","Mark this if you used the pod before installing Grimoire.",G.db.pod and "Yes" or "No").option="pod"
+            add(v,"Rousing Seed Pod used","Mark this if you used the pod before installing the addon.",G.db.pod and "Yes" or "No").option="pod"
         end
     end
     if i.stage and not i.zones then

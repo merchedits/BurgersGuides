@@ -67,7 +67,7 @@ def build(directory, manifest, current):
     client = CLIENTS.get(field(manifest, "Interface"))
     if not client:
         raise ValueError("Check the new WoW Forever version before publishing.")
-    archive = directory / f"{ADDON}-{current}.zip"
+    archive = directory / f"BurgersGuides-{current}.zip"
     with ZipFile(archive, "x", ZIP_DEFLATED, compresslevel=9) as out:
         for path in expected:
             out.write(path)
@@ -100,7 +100,7 @@ def publish(archive, notes, client, current, submit):
     if len(ids) != 1:
         raise ValueError(f"Cannot uniquely identify WoW Forever {name}.")
     metadata = {
-        "displayName": f"Burgers Grimoire {current}",
+        "displayName": f"Burger's Guides {current}",
         "changelog": notes, "changelogType": "markdown",
         "gameVersions": ids, "releaseType": "release",
         "isMarkedForManualRelease": False,

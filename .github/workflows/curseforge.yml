@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   verify:
-    if: github.repository == 'merchedits/BurgersGrimoire' && github.ref == 'refs/heads/main'
+    if: github.repository == 'merchedits/BurgersGuides' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:

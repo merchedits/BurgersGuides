@@ -1,4 +1,5 @@
 local _,G=...
+G.title="Burger's Guides"
 G.dollWidth=382
 
 -- The class and faction are reliable at login. Keep the selected gearing goal

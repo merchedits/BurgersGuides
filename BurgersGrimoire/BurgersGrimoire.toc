@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: Burger's Grimoire
+## Title: Burger's Guides
 ## Notes: Gear, tier quests and vendor plans for all nine WoW Forever classes.
 ## Author: Merch
 ## Version: 8.0.0

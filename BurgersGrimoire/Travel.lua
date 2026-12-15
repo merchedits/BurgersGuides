@@ -117,7 +117,7 @@ local function native(p,x,y)
     return true
 end
 local function tomtomPin(tt,p,x,y)
-    local opts={title=p[4],from="Burger's Grimoire",persistent=false,crazy=true,minimap=true,world=true}
+    local opts={title=p[4],from=G.title,persistent=false,crazy=true,minimap=true,world=true}
     local exists=tt.WaypointExists and tt:WaypointExists(p[1],x,y,p[4])
     local uid=tt:AddWaypoint(p[1],x,y,opts)
     if not uid then return end
