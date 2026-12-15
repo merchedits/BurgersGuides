@@ -1,0 +1,64 @@
+name: WoW Forever release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'BurgersGrimoire/**'
+      - 'tests/**'
+      - '.github/curseforge.py'
+      - '.github/workflows/curseforge.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curseforge-main
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'merchedits/BurgersGrimoire' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      submitted: ${{ steps.release.outputs.submitted }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Lua 5.1
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y lua5.1
+      - name: Check addon and class guides
+        run: |
+          lua5.1 tests/check.lua BurgersGrimoire
+          LEGACY=1 lua5.1 tests/check.lua BurgersGrimoire
+          GRIMOIRE_CLASS=WARRIOR lua5.1 tests/check.lua BurgersGrimoire
+          sh tests/classes.sh
+          LEGACY=1 sh tests/classes.sh
+      - name: Verify package and submit new versions
+        id: release
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          PREVIOUS: ${{ github.event.before }}
+        run: python3 .github/curseforge.py --check-api --previous "$PREVIOUS"
+
+  tag:
+    needs: verify
+    if: needs.verify.outputs.submitted != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      contents: write
+    steps:
+      - name: Mark the exact source submitted to CurseForge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.verify.outputs.submitted }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f ref="refs/tags/v$VERSION" -f sha="$GITHUB_SHA"

@@ -53,6 +53,14 @@ sh tests/classes.sh
 LEGACY=1 sh tests/classes.sh
 ```
 
+## Publishing an update
+
+On the official repository, pushing a higher version to `main` starts the [release checks](https://github.com/merchedits/BurgersGrimoire/actions/workflows/curseforge.yml). Update the version in the addon manifest and player guide, then include `docs/Changes-X.Y.Z.md` in the same push. Use the new three-part version in the filename. Keep the MIT notice in the player guide.
+
+After the tests pass, GitHub submits just the addon folder to CurseForge as a WoW Forever release. A successful submission creates a matching Git tag. CurseForge handles approval and delivery to players. A manual workflow run only checks the build and connection. It never publishes.
+
+If a run failed during upload, check the CurseForge file list before rerunning it. If the file is already there, avoid submitting it twice. If only the tagging step failed, rerun that step alone.
+
 ## License
 
 Burger’s Grimoire, including version 8.0.0, is available under the [MIT License](LICENSE). Keep the copyright and license notice with copies and substantial portions of the addon. World of Warcraft and its in-game assets belong to their respective owners.
