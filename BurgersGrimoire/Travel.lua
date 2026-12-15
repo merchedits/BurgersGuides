@@ -1,0 +1,142 @@
+local _,G=...
+function G.loadTravel()
+-- Map IDs are UI maps, not instance IDs. Outdoor pins stop at entrances.
+local iron={1455,42.5,52.1,"Deliana","Ironforge"}
+if G.horde then iron={1454,34.9,38.5,"Mokvar","Orgrimmar"} end
+local mux={1446,52.4,27.2,"Mux Manascrambler","Tanaris"}
+local spire={1428,33,25.2,"Blackrock Mountain entrance","Burning Steppes"}
+local strat={1423,27.1,10.7,"Stratholme main gate","Eastern Plaguelands"}
+local west={1444,60.3,30.2,"Dire Maul West entrance","Feralas"}
+local east={1444,64.8,30.2,"Dire Maul East entrance","Feralas"}
+local north={1444,62.5,24.9,"Dire Maul North entrance","Feralas"}
+local runs={
+    ["Scholomance"]={1422,68.9,72.8,"Scholomance entrance","Western Plaguelands"},
+    ["Stratholme Live"]=strat,
+    ["Stratholme Undead"]={1423,43.5,19.4,"Stratholme service gate","Eastern Plaguelands"},
+    ["Upper Blackrock Spire"]=spire,["Lower Blackrock Spire"]=spire,
+    ["Blackrock Depths"]={1427,45.6,89.4,"Blackrock Mountain entrance","Searing Gorge"},
+    ["Blackmaw Hold"]={1447,38.6,33.2,"Blackmaw Hold entrance","Azshara"},
+    ["Onyxia's Lair"]={1445,52.3,76.1,"Onyxia's Lair entrance","Dustwallow Marsh"},
+    ["Shaper's Terrace"]={1449,48.1,6.1,"Shaper's Terrace entrance","Un'Goro Crater"},
+    ["The Drowned City"]={1434,21.5,27.7,"The Drowned City entrance","Stranglethorn Vale"},
+    ["Dire Maul"]=west
+}
+G.entrance=runs
+local vendors={
+    [2765]={2482,70.7,51.3,"Rhylin Stonethorn","Mount Hyjal"},
+    [529]={1423,71.8,50.3,"Quartermaster Miranda Breechlock","Light's Hope Chapel"},
+    [576]={1448,65.7,2.8,"Meilosh","Felwood"},
+    [730]={1416,39.4,81.6,"Thanthaldis Snowgleam","Alterac Mountains"},
+    [509]={1417,46,45.2,"Samuel Hawke","Arathi Highlands"},
+    [890]={1440,61.5,83.9,"Illiyana Moonblaze","Ashenvale"},
+    [2799]={1413,63.4,58.7,"Bryanna Embreeze","The Barrens"}
+}
+if G.horde then
+    vendors[729]={1416,62.8,59.6,"Jekyll Flandring","Alterac Mountains"}
+    vendors[510]={1417,73.6,29.8,"Rutherford Twing","Arathi Highlands"}
+    vendors[889]={1413,46.7,8.4,"Kelm Hargunth","The Barrens"}
+end
+G.vendors=vendors
+G.loren={2482,68.6,47.6,"Loren Ravenlock","Mount Hyjal"}
+local hall={1453,75.8,67,"Champions' Hall entrance","Stormwind"}
+if G.horde then hall={1454,39.9,69.1,"Hall of Legends entrance","Orgrimmar"} end
+local pix={1434,28.5,75.8,"Pix Xizzix","Booty Bay"}
+G.pix,G.hall,G.deliana=pix,hall,iron
+local destinations={
+    [G.profile.exchange[1]]=iron,[8922]=mux,[8921]=mux,[8924]=mux,
+    [8925]={1428,36,56,"Magma Lord Bokk","Burning Steppes"},
+    [8928]={1452,58,78,"Vi'el","Winterspring"},
+    [8977]=iron,[G.profile.exchange[2]]=iron,[8929]=strat,[8945]=runs["Stratholme Undead"],
+    [8946]=strat,[8947]=strat,[8948]=north,[8949]=north,[8950]=west,
+    [9015]=runs["Blackrock Depths"],[G.profile.exchange[3]]=iron,[8960]=spire,[8961]=spire,
+    -- Outdoor hunting areas, anchored on nearby spawns in Forever's map data.
+    [8962]={1451,48.6,76,"Hive'Regal hunt area","Silithus"},
+    [8963]={1452,58.2,67.4,"Frostmaul hunt area","Winterspring"},
+    [8964]={1423,76.5,69.3,"Tyr's Hand hunt area","Eastern Plaguelands"},
+    [8965]={1424,13,82.4,"Purgation Isle hunt area","Hillsbrad Foothills"},
+    [8966]=spire,[8967]=east,[8968]=strat,[8969]=runs.Scholomance,
+    [8970]={1445,73.2,18.6,"Alcaz Island naga","Dustwallow Marsh"},
+    [8994]=spire,[8995]=spire,[8996]=spire,[8997]=iron,[G.profile.exchange[4]]=iron
+}
+destinations[8923],destinations[8978],destinations[8930],destinations[8998]=mux,iron,strat,iron
+function G.questPin(row)
+    local ids=row[1]
+    local ready=G.step(row)=="Turn in"
+    if type(ids)~="table" then
+        if ready and ids==8950 then return north end
+        if ready and (ids==8925 or ids==8928) then return mux end
+        if ready and ids==8970 then return spire end
+        if ready and ids==9015 then return strat end
+        if ready and ids==8945 then return runs["Stratholme Undead"] end
+        return destinations[ids]
+    end
+    for _,q in ipairs(ids) do
+        if G.active(q) and not ready then return destinations[G.baseQuest(q)] or spire end
+    end
+    return spire
+end
+function G.itemPin(i)
+    local s=i.source
+    if i.rep then return vendors[G.reputations[i.rep][1]] end
+    if i==G.seedPod then return vendors[2765] end
+    if i.id==19050 then return vendors[576] end
+    if i.reals then return pix end
+    if i.base then return iron end
+    if i.blue or i.epic or i.id==G.insignia or s:find("Stormwind") then return hall end
+    if s:find("Frostwolf Clan") then return vendors[729] end
+    if s:find("The Defilers") then return vendors[510] end
+    if s:find("Warsong Outriders") then return vendors[889] end
+    if s:find("Stormpike Guard") then return vendors[730] end
+    if s:find("League of Arathor") then return vendors[509] end
+    if s:find("Silverwing Sentinels") then return vendors[890] end
+    if s:find("Theramore Expeditionary") then return vendors[2799] end
+    if i.zone=="Dire Maul" then
+        if s:find("East") then return east end
+        if s:find("North") or i.id==18466 or i.id==22150 then return north end
+    end
+    return runs[i.zone]
+end
+function G.coord(p)
+    return p[5].."  •  "..p[2]..", "..p[3]
+end
+local function native(p,x,y)
+    if not (C_Map and C_Map.CanSetUserWaypointOnMap and C_Map.SetUserWaypoint and UiMapPoint
+        and UiMapPoint.CreateFromCoordinates and C_Map.CanSetUserWaypointOnMap(p[1])) then return false end
+    C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(p[1],x,y))
+    if C_Map.GetUserWaypoint then
+        local wp=C_Map.GetUserWaypoint()
+        if not wp or wp.uiMapID~=p[1] then return false end
+        if wp.position then
+            local a,b=wp.position:GetXY()
+            if math.abs(a-x)>.001 or math.abs(b-y)>.001 then return false end
+        end
+    end
+    if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
+        C_SuperTrack.SetSuperTrackedUserWaypoint(true)
+    end
+    return true
+end
+local function tomtomPin(tt,p,x,y)
+    local opts={title=p[4],from="Burger's Grimoire",persistent=false,crazy=true,minimap=true,world=true}
+    local exists=tt.WaypointExists and tt:WaypointExists(p[1],x,y,p[4])
+    local uid=tt:AddWaypoint(p[1],x,y,opts)
+    if not uid then return end
+    -- TomTom targets a new pin itself, but returns early for an existing one.
+    if exists and tt.SetCrazyArrow then
+        local arrow=tt.profile and tt.profile.arrow
+        local distance=opts.arrivaldistance or (arrow and arrow.arrival)
+        if type(distance)=="number" then tt:SetCrazyArrow(uid,distance,p[4]) end
+    end
+    return uid
+end
+function G.navigate(p)
+    local x,y=p[2]/100,p[3]/100
+    if TomTom and TomTom.AddWaypoint then
+        local ok,uid=pcall(tomtomPin,TomTom,p,x,y)
+        if ok and uid then return "TomTom  •  "..p[4],true end
+    end
+    local ok,added=pcall(native,p,x,y)
+    if ok and added then return "Map pin  •  "..p[4],true end
+    return "No pin placed. "..G.coord(p)
+end
+end

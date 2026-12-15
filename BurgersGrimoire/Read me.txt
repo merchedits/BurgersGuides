@@ -1,0 +1,426 @@
+BURGER'S GRIMOIRE  8.0.0  •  MOONWELL
+WoW Forever 1.60.1  •  Alliance and Horde  •  December 15, 2026
+
+INSTALL
+
+Close the game. Copy the BurgersGrimoire folder into
+World of Warcraft\_forever_\Interface\AddOns\
+Keep BurgersGrimoire.toc and the Lua files directly inside that folder.
+Restart WoW and enable Burger's Grimoire at character selection.
+If you want prices, also enable the Forever version of Auctionator.
+
+FIRST LOGIN
+
+Your class and faction are detected automatically. Open your bank once
+to refresh stored gear. Where more than one guide is available, click
+Change role below your character or open Options > Gear role. This choice
+stays with the character when you switch talents.
+
+Druid      Restoration, Bear, Cat, Balance
+Hunter     Ranged
+Mage       Arcane focus
+Paladin    Holy, Protection, Retribution
+Priest     Healing (Holy and Discipline), Shadow
+Rogue      Combat, Daggers
+Shaman     Restoration, Elemental, Enhancement
+Warlock    Caster
+Warrior    Protection, Fury, Arms
+
+The first role is the default. Gear roles only change guidance.
+They leave your spells, talents and equipment alone.
+
+Left-click the purple minimap tome to open or close the journal. Right-click
+for Options. Drag the tome around the rim to move it. Each character
+remembers its position. You can hide the tome in Options and restore it
+with /burger minimap. The /burger and /burger test commands still work.
+Inside a tracked dungeon your drop list opens first. Elsewhere you start
+with PvE gear or your last page. On PvE and PvP pages, click your gear
+as you would on the character screen. Hover a slot for its name. Both
+rings open the ring list and both trinkets open the trinket list.
+Drag your character to rotate the model. It follows your equipped gear.
+If WoW cannot draw the model, the journal uses your character portrait.
+Shirt and tabard are visible for orientation only.
+The bottom three slots are the main weapon, off-hand and wand or ranged
+weapon or relic. Protection profiles use a shield in the off-hand.
+These icons open rankings only. They never equip or move your gear.
+Each Tier 0.5 piece has its Tier 0 turn-in directly below it. Click that
+indented row for the source. Click the reward for the exchange step. Both lists share a slot when you switch
+between PvE and PvP. Click a row for directions and costs. Back returns
+to the same place in the list. Right-click a row or empty page to go back.
+Each PvE and PvP slot remembers where you scrolled during this session.
+Collected items have a green check centered on a grey icon. Click an item
+or completed step to review the details. Hide completed clears checked rows from lists.
+Show completed restores them. New items are marked for three minutes.
+Use Options for journal, loot and item tooltip settings. Drag the journal to move it.
+Escape closes it. /burger reset centers it.
+
+SHARED ACTION BARS
+
+Switch to the spec with the buttons you want. Open Options > Action bars
+(or /burger bars) and click Turn on. The other spec is backed up
+and updated the next time you switch to it. Sharing starts off for each
+character. Only enable one action bar sync addon at a time.
+
+Move buttons normally on either spec. Changes, including empty slots,
+follow you on the next switch. Sharing covers standard action bars and
+the second main page. It preserves chosen spell ranks and copies items,
+macros and equipment sets. It leaves unknown spells, unsupported buttons,
+temporary bars and keybindings alone. Macros are referenced, never edited.
+
+Sync waits for combat, casting and cursor use to end. Use Retry if a sync
+fails or /burger retry after learning a spell. Turn off leaves the
+current buttons in place. Restore stops sharing and brings back the first
+backup of the active spec. Switch specs and repeat for the other backup.
+As with other addon settings, exit normally or /reload to save to disk.
+
+CHOOSING GEAR
+
+PvE focuses on level 60 dungeon runs. Raid ranks gear to wear going into
+a raid, with additional weight for hit where appropriate. For loot from
+the raids themselves, open Tier sets > Raid boss loot. PvP emphasizes
+the class armor, control trinket and Stamina. The rankings are a starting
+point. They do not simulate your character or automatically choose a role
+from your talents. A profile may cover several builds with similar goals.
+
+Tier 0.5 starts with Deliana in Ironforge for Alliance or Mokvar in
+Orgrimmar for Horde. The first hand-in needs 20 gold, your class bracers
+and 15 samples from Winterspring (Alliance) or Silithus (Horde).
+
+The detailed spell power comparisons and the historical raid percentages
+below apply to the original Alliance guides. Other profiles show ranked
+choices without those comparisons. You can still preview a set change.
+
+VENDORS
+
+Open Vendors > Booty Bay or type /burger reals. The highlighted item is
+your next purchase from Pix Xizzix. The total covers your selected items.
+The amount left to earn excludes owned pieces and Reals already saved.
+Click an item to remove it from the plan. Pick it under Other choices to
+add it back. Alliance Protection Warriors can swap the cloak, ring or trinket without paying
+for both in the plan. A second Undermine trinket cannot be worn alongside
+the first. Use Set waypoint to visit Pix.
+
+For Honor, open Vendors > PvP armor or type /burger honor. The armor page
+covers all eight slots. Scroll down for missing battleground marks.
+Epic upgrades includes the missing blue pieces and the seals to upgrade
+them. It credits any seals you already have. The control trinket is separate.
+Check rank requirements even if you have the Honor. Complete currency
+prices seen at a vendor replace the guide price for that character.
+If your wallet is unavailable, the journal shows the cost of missing pieces.
+
+ALLIANCE PROTECTION WARRIOR
+
+PvE favors survival and steady threat. Raid gives more weight to boss threat
+and hit. These lists assume a one-hand weapon and a shield. PvP favors
+durability, control and flag defense. It is a judgment for shield players.
+There is no separate PvP usage sample. The raid percentages are from
+4,766 Alliance Protection Warrior fight records on Hyjal, the upper half
+of Archon's 14-day sample checked December 15. A player can appear more
+than once. Popularity is one part of the ranking.
+
+Start with Valor. Each of Deliana's four exchanges lists the pieces to
+bring. Take the defensive Heroism rewards, including the Faceguard and
+Chestguard. The raid set for tanks is Battleplate of Glory. Look for
+Harbinger tokens. A crafted piece counts toward its matching set.
+
+ALLIANCE MAGE PVE AND RAID
+
+PvE favors damage, crit and mana for level 60–62 enemies. Spell hit caps
+at 4%, 5% and 6% respectively. Full Precision covers all three levels.
+
+Raid ranks Arcane gear you can obtain before your first raid. Spell hit
+matters up to 17% against level 63 bosses. The footer uses your current
+stats, including buffs. Temporary effects never reshuffle the list.
+
+Rank 1 is the recommended target. The order of alternatives also takes
+account of raid usage and how easy each is to get. Ironbark Staff is still
+a strong weapon if you already have Arathi Basin Exalted.
+
+Percentages on Raid rows show how many top Arcane players wore that item.
+Click it for the sample date and separate Alliance Hyjal figures. The first
+sample counts unique players across two bosses. The second counts fights
+in the top half. An item missing from a published table gets no percentage.
+These are snapshots bundled with this release. They measure usage, not DPS.
+PvE has no comparable five-player sample.
+
+Both lists check the other seven Sorcerer slots. When this piece activates
+or protects the four-piece mana effect or six-piece +23 spell power, its
+rank moves up where appropriate. The six-piece comparison shows the net
+change in base spell power for known swaps, including the bonus. It leaves
+out enchants, crit, hit and procs. Robe of the Archmage gains 24 base spell
+power over Sorcerer's Robes, enough to offset the 23 from six pieces.
+Only equipped pieces count. Spare pieces can still help you rearrange gear.
+
+One-handers and staves share one Raid ranking. Ranks assume a strong
+off-hand such as Obsidian Bauble and appropriate weapon enchants.
+Spell power comparisons use your equipped partner when known. A staff
+replaces both hands. These numbers exclude enchants, crit and procs.
+
+Open Tier sets > Raid boss loot to see drops by encounter. Select a
+tier piece to see its token exchange. Hide completed hides owned gear.
+
+DISENCHANTING
+
+Hover gear to see its most likely material and the average DE value
+beside the vendor price. Green highlights the best return for spare
+gear. Keep takes priority on important pieces. Protected items show
+neutral prices. Rounded ties say Similar value. With missing or outdated
+prices, no winner is marked. Hold Alt before hovering to see all possible
+materials, quantities, odds, prices and the gear notes.
+
+Values display in gold and silver. Comparisons use the full price.
+The DE average includes every possible result, even the rare ones.
+DE and intact AH totals deduct a 5% auction cut. They assume a sale
+and exclude lost deposits. Unconfirmed raid bonuses are excluded.
+No item is sold or destroyed for you.
+
+Scan with Auctionator at the auction house. The journal and supported
+open tooltips refresh on scan updates. On older clients, hover again.
+If a material is missing, the average stays unknown. Prices two days old
+or with no date need a fresh scan. Hover your own copy in a bag to check
+binding. For random stats or uncertain matches, Grimoire leaves out the
+intact price. Check listings with the same stats before deciding.
+Equipped, enchanted, priority and epic gear has no sale recommendation.
+Gear advice and Disenchant estimates work independently in
+Options. Turn off Auctionator prices to keep just the material odds and
+quantities. Grimoire shows the breakdown only on the main item tooltip.
+If two DE estimates appear, you can turn off Auctionator's disenchant
+tooltip while keeping its prices.
+
+Estimates follow the Forever table for build 1.60.1.70755, including weapon
+exceptions at levels 21–30. Rare items below level 21 can yield dust or
+essences. Some low-level results are inferred. Special
+items may resist disenchanting. Green and blue items cover item levels
+5–99 and epics cover 40–99. The epic estimate counts one Nexus Crystal
+from level 56. It excludes possible special raid materials and bonuses.
+https://bootybaybroker.com/forever/crafting/disenchant
+https://www.wow-professions.com/forever/disenchanting-guide
+https://warcraft.wiki.gg/wiki/Malleable_Essence_of_Nature
+
+WHEN LOOT DROPS
+
+Hover a drop or click its chat link. The gold line shows where it ranks.
+PvE #1 is your first dungeon pick. Raid and PvP have separate rankings.
+On Alliance Mages, one-handers and staves have their own PvE ranks.
+Main weapon compares
+complete setups using the off-hand you have equipped. A staff replaces
+both hands. The change in base spell power excludes enchants.
+It does not score hit, crit or survivability.
+Raid targets and mage quest pieces are marked independently.
+
+The notice is private. You always decide how to roll.
+• Worth a roll means the drop is on your list and higher picks aren't covered.
+• Keep marks priority gear, including set pieces needed for a turn-in.
+• Ask first means it is tradable or only wanted for PvP.
+• Need unavailable means WoW disabled that roll.
+• Check set means the swap would cost you a set bonus.
+• Compare both hands means you need to check the whole weapon setup.
+• Amber weapon changes mean your base spell power falls or the pair needs checking.
+• Equipped, Bank, In bags or Higher picks owned means you can usually skip it.
+• Outside your shortlists means unranked. It could still improve a weak slot.
+
+A school icon means the item has a school-specific benefit. All schools are visible at once. Extra
+top-three picks for specific builds are grouped below the shared choices.
+They still trigger alerts. Ordinary alternatives only appear in the list.
+Situational alerts are optional.
+
+For Alliance Mages, PvE ranks one-handers and staves separately on the same screen.
+A staff replaces both hands. Farraki Kris (54) plus Personal Spellbook
+(16) totals 70 spell power. Headmaster's Charge (90) adds 20 before
+enchants. When a comparison depends on an unknown item or a different
+school, check both hands yourself. Include hit, crit, procs and enchants.
+Rings and trinkets each have two slots.
+
+FIND YOUR NEXT RUN
+
+/burger runs       Browse farming routes. Choose the correct wing for
+                   Stratholme and Blackrock Spire. Dire Maul combines wings.
+/burger tier       Start at your next quest. Click its row to open the map.
+                   Click Details for objectives, supplies and turn-ins.
+/burger pve        Browse dungeon rankings for your class.
+/burger raid       Browse raid rankings by slot.
+/burger pvp        Compare battleground gear. See Vendors for costs.
+/burger reals      Plan your Booty Bay purchases.
+/burger honor      Check Honor and battleground marks still needed.
+/burger rep        Pick a battleground to see its faction, vendor and rewards.
+/burger bars       Share action bars or restore the current spec.
+/burger options    Change alerts, chat messages, sound and tooltips.
+
+DROP CHANCES
+
+Click an item, hold Alt over its tooltip or hover the boss to see the
+estimated chance per kill. The dungeon list also shows it beside each
+drop. These are group drop chances, before rolls. On a reward that needs
+an exchange, check the base piece or token. Missing estimates are left
+blank. Raid usage measures how often players wear gear.
+
+Source: Wowhead Forever item tooltips, checked December 15, 2026.
+https://www.wowhead.com/forever/item=16686/magisters-crown
+
+CHOOSING A DUNGEON
+
+Open Dungeons to see where to queue. Inside a dungeon, click All runs
+for the ranking or to switch wings. The wing choice lasts for the visit.
+S is the first place to look. A, B and C have progressively fewer useful
+slots or lower priorities. A run with no targets stays available to browse.
+The ranking changes with your gear, bank and quest progress. Visit your
+bank to refresh stored gear. These grades do not predict drop rates.
+
+The goal is all eight Tier 0.5 pieces. The header tracks exchanges,
+even when a piece is in the bank or you have changed outfits. PvE shows
+unfinished exchanges above the standalone picks for that slot.
+
+An active Tier 0.5 objective comes first. Open the dungeon and select the
+quest for directions. Next come boss drops for your current exchange, then
+future Tier 0 pieces. Check the auction house for tradable
+items. Select a slot to find shared trash drops. These do not inflate the
+main list. Dire Maul has no Magister or Valor pieces. Visit for Falrin, a summon if
+assigned, or a specific upgrade you still need.
+
+The overview counts distinct slots. The dungeon page shows the individual
+drops. The shortlist favors missing first and second choices. Owning the
+Tier 0.5 piece or having its turn-in ready covers lesser options. For Alliance Mages,
+known weapon combinations must improve base spell power to count. The
+guide cannot compare every enchant, proc or unknown item. Other PvP
+and situational alternatives may still be worth taking during a run.
+Use the slot rankings and item details to review them.
+
+Click an equipment slot to see matching runs or drops. Dim icons have no
+current targets. Click again to clear the filter. Open a run to see drops
+by source. Hover a boss for up to three missing drops. Hold Alt before
+hovering to see the rest. Toggle Boss tooltips in Options. A boss with no
+remaining targets adds nothing to the tooltip.
+
+Click a source marked Open dungeon, Reputation or Open stage to go there.
+If equipping an item breaks a set bonus, check its details or Alt-hover
+the item for a spare piece you could equip first. You always decide what
+to wear.
+Shift-click an item to link it in chat.
+
+Keep four blue set pieces until you can equip three epic pieces together
+to preserve the class bonus. Wrists and waist do not count. Grimoire
+uses the 1.5s Blink reduction observed in game. Published
+Forever tooltips still list 2s. Check your spellbook for current effects.
+
+Your guide uses the character's current equipment, inventory and quest flags.
+Preferences are saved per character.
+Some raids still have incomplete drop reports. Unconfirmed sources stay
+labelled. For glove and leg tokens, check your raid's loot guide.
+There is no requirement to finish Tier 0.5 before starting Tier 1.
+Crafted tier armor counts toward the set and leaves the raid version on
+your list. You can equip one Artisan's Tier piece by default. At Revered
+with Guardians of Hyjal, buy and use the Rousing Seed Pod to wear two.
+Grimoire remembers using the pod or wearing two crafted pieces. If you
+already unlocked this, mark it on the pod's page under Reputations.
+
+WAYPOINTS
+
+Click a quest step or Set waypoint to open the map outside combat. Close
+the map to return to the journal. Some steps point to a hunt area or the
+entrance to an instance. The journal tries TomTom
+first, then WoW's own map pin when available. If neither works, the
+coordinates stay visible. Entrances lead to the dungeon or mountain.
+For bosses inside an instance, follow the boss and wing names.
+Only destinations with known locations have a waypoint action.
+Selecting an existing TomTom waypoint again uses your arrival distance.
+
+AUCTIONATOR
+
+Run a full scan at the auction house. Click a crafted item to see its
+recipe, or open a tier quest to check that step's supplies. The estimate
+counts missing tradable items and listed hand-in fees. For materials it includes reagent and
+account bank stock reported by WoW. Gear in shared storage does not silence
+loot alerts. Unpriced items are flagged. Shopping complete covers purchases
+only. Check the quest log for remaining objectives and turn-in readiness.
+On Alliance, /burger ah opens Lionheart Helm for Protection Warriors
+or Robe of the Archmage for Mages. Other profiles open the Reals plan. Mark the robe pattern learned if you know it. Click again to undo. For tradable crafts you can search for
+the finished item separately from the materials.
+
+Search Auctionator looks up missing items by name at the auction house.
+Reopen the journal to return to that recipe or step.
+Check current listings before buying. Nothing is bought for you.
+Without Auctionator you can still see required quantities and inventory.
+
+FIRST IN-GAME CHECK
+
+1. Click the purple minimap tome. Drag it around the rim and right-click for
+   Options. Back should return you to the same journal entry.
+2. Scan with Auctionator. Hover a green item in your bags and check the
+   materials and prices. If two estimates appear, see Disenchanting above.
+   Switch Gear advice off and check that the estimate still appears.
+3. Open the bank. Check material counts on a recipe.
+4. Open PvE shoulders. Check the Tier 0 source under the Tier 0.5 reward,
+   then compare its tooltip and the dungeon list.
+5. Check one real group roll against the alert and private chat message.
+6. Open a tier quest and try a waypoint. Compare a material with Auctionator.
+7. Open Dungeons, select a slot, open a run and right-click to return.
+   Check the hovered boss against the remaining targets in that run.
+8. Compare the prices shown in Vendors with Pix and your PvP vendor.
+9. If the class offers multiple roles, change roles and check that the
+   gear and shopping plans change. Switch back and check your progress.
+
+SOURCES AND SCOPE
+
+Built for Forever 1.60.1 and checked offline. In-game testing is pending.
+The rankings combine guide recommendations, reported raid usage and access.
+Quest changes, new drops or balance updates may require a new edition of the guide.
+The live model, Night Elf background, boss portraits and icons come from WoW.
+The addon contains no generated artwork.
+
+All classes, role guides, raid gear samples and faction routes
+https://www.method.gg/wow-forever
+https://hypewire.fyi/wow-forever/
+https://mobalytics.gg/wow-forever/guides/tier-0-5-quest-chain-all-classes
+https://www.warcrafttavern.com/forever/guides/pvp-vendors/
+https://www.wowhead.com/forever/quest=97447/an-earnest-proposition
+https://www.wowhead.com/forever/quest=97411/an-earnest-proposition
+
+Protection Warrior, Alliance raid usage, tier quests and PvP
+https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear
+https://www.method.gg/wow-forever/class-guides/protection-warrior/bis-gear-and-stats
+https://www.archon.gg/wow-forever/builds/protection/warrior/20-player/gear-and-tier-set/normal/all-bosses/alliance
+https://www.wowhead.com/forever/guide/tier-05-dungeon-set-2-quest-locations-rewards
+https://www.wowhead.com/forever/item=280910/greathelm-of-glory
+https://mobalytics.gg/wow-forever/classes/warrior-pvp-gear
+https://www.wowhead.com/forever/item=272725/premier-silk-crown
+
+Booty Bay and currencies
+https://www.wowhead.com/forever/npc=227853/pix-xizzix
+https://www.method.gg/wow-forever/tarnished-undermine-reals-in-wow-forever-how-to-farm-them-and-all-items
+https://www.wowhead.com/forever/currency=3469
+https://www.wowhead.com/forever/currency=1792/honor-points
+
+Spell hit and character display
+https://www.icy-veins.com/wow-forever/arcane-mage-ranged-dps-pve-stat-priority
+https://github.com/Gethe/wow-ui-source/tree/733304ddcbc8d5253be566457fd2e95f59985d76/Interface/AddOns/Blizzard_UIPanels_Game/Camelot
+https://www.wowhead.com/forever/item=12103/star-of-mystaria
+https://www.wowhead.com/forever/item=287036/satyrs-touch
+
+Arcane raid usage
+https://hypewire.fyi/wow-forever/wow-forever-mage-bis/
+https://www.archon.gg/wow-forever/builds/arcane/mage/20-player/gear-and-tier-set/normal/all-bosses/alliance
+
+Mage gear references and linked item tooltips
+https://www.method.gg/wow-forever/class-guides/arcane-mage/bis-gear-and-stats
+https://www.wowhead.com/forever/guide/classes/mage/arcane/bis-gear
+https://www.icy-veins.com/wow-forever/arcane-mage-ranged-dps-pve-gear-best-in-slot
+https://pullplan.net/tier-tokens.html
+https://www.wowhead.com/forever/item=273905/manaflare-gloves
+https://www.wowhead.com/forever/item=22403/nacreous-shell-necklace
+https://www.wowhead.com/forever/guide/classes/mage/fire/bis-gear
+https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear
+Dungeon sets and quest route
+https://www.wowhead.com/forever/guide/tier-05-dungeon-set-2-quest-locations-rewards
+Manaflare and Premier Silk
+https://www.wowhead.com/forever/item-set=2098/manaflare-regalia
+https://www.wowhead.com/forever/item=274379/rousing-seed-pod
+https://mobalytics.gg/wow-forever/classes/mage-tier-1-set
+https://mobalytics.gg/wow-forever/classes/mage-pvp-gear
+Item and quest cross-checks
+https://github.com/ayuanbro/DungeonsForever
+https://www.wowhead.com/forever/npcs
+https://forever-armory-api.jack-taylor1809.workers.dev/api/items?q=Manaflare
+Auctionator release checked
+https://www.curseforge.com/wow/addons/auctionator/files/10115300
+Forever interface reference
+https://github.com/Gethe/wow-ui-source/tree/forever
