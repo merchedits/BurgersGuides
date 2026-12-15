@@ -52,3 +52,7 @@ GRIMOIRE_CLASS=WARRIOR lua5.1 tests/check.lua BurgersGrimoire
 sh tests/classes.sh
 LEGACY=1 sh tests/classes.sh
 ```
+
+## License
+
+Burger’s Grimoire, including version 8.0.0, is available under the [MIT License](LICENSE). Keep the copyright and license notice with copies and substantial portions of the addon. World of Warcraft and its in-game assets belong to their respective owners.
