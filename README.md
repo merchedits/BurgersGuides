@@ -4,7 +4,7 @@
 
 A level 60 gear, enchant and dungeon journal for **WoW Forever**.
 
-Before anything else: yes, I'm aware there are already countless guide and BiS add-ons out there. This one is AI-coded and meant to be used by Burger and his friends on WoW Forever. It's up on CurseForge and GitHub mainly so our group can install it and get auto-updates without passing ZIP files around. Anyone else is welcome to try it, just know going in that it's a small friend-group project built around how we play.
+Before anything else: yes, I'm aware there are already countless guide and BiS add-ons out there. This one is AI-coded and made for me (Burger Drater) and my friends to use on WoW Forever. I put it on CurseForge and GitHub mainly so my friends and I can install it and get auto-updates without passing ZIP files around. Anyone else is welcome to try it, just know going in that it's a small friend-group project built around how we play.
 
 [CurseForge](https://www.curseforge.com/wow/addons/burgers-grimoire) · [Player guide](BurgersGrimoire/Read%20me.txt) · [How gear is ranked](docs/Research-8.0.md) · [Fire and Frost](docs/Research-8.1.md) · [Raid and dungeon comparison](docs/Research-8.4.md) · [December gear checks](docs/Research-8.9.9.md) · [Enchants](docs/Research-8.8.md) · [8.9.9 release notes](docs/Changes-8.9.9.md)
 
@@ -29,18 +29,18 @@ Hold **Alt** on an item for more detail. Drop rates are rough estimates per kill
 
 ### Supported guides
 
-Both Alliance and Horde have the same 22 profile choices across nine classes. Changing talents keeps your chosen guide.
+Both Alliance and Horde have the same 22 profile choices across nine classes. Specs that chase the same gear are grouped into one profile, and changing talents keeps your chosen guide.
 
 | Class | Gear profiles |
 | --- | --- |
 | Druid | Restoration, Bear, Cat, Balance |
-| Hunter | Ranged |
+| Hunter | Ranged (all specs) |
 | Mage | Arcane, Fire, Frost |
 | Paladin | Holy, Protection, Retribution |
-| Priest | Healing, Shadow |
+| Priest | Healing (Holy & Discipline), Shadow |
 | Rogue | Combat, Daggers |
 | Shaman | Restoration, Elemental, Enhancement |
-| Warlock | Caster |
+| Warlock | Caster (all specs) |
 | Warrior | Protection, Fury, Arms |
 
 [Auctionator](https://www.curseforge.com/wow/addons/auctionator) supplies local prices for crafting and disenchant estimates. [TomTom](https://www.curseforge.com/wow/addons/tomtom) adds a navigation arrow. Both are optional.
