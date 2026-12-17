@@ -2,7 +2,9 @@
 
 # Burger’s Guides
 
-A level 60 gear journal for **WoW Forever**. Find a dungeon worth running, see what a boss can drop for your build and check which tier piece to keep for the next turn-in.
+A level 60 gear, enchant and dungeon journal for **WoW Forever**.
+
+Before anything else: yes, I'm aware there are already countless guide and BiS add-ons out there. This one is AI-coded and meant to be used by Burger and his friends on WoW Forever. It's up on CurseForge and GitHub mainly so our group can install it and get auto-updates without passing ZIP files around. Anyone else is welcome to try it, just know going in that it's a small friend-group project built around how we play.
 
 [CurseForge](https://www.curseforge.com/wow/addons/burgers-grimoire) · [Player guide](BurgersGrimoire/Read%20me.txt) · [How gear is ranked](docs/Research-8.0.md) · [Fire and Frost](docs/Research-8.1.md) · [Raid and dungeon comparison](docs/Research-8.4.md) · [December gear checks](docs/Research-8.9.9.md) · [Enchants](docs/Research-8.8.md) · [8.9.9 release notes](docs/Changes-8.9.9.md)
 
@@ -10,20 +12,20 @@ A level 60 gear journal for **WoW Forever**. Find a dungeon worth running, see w
 
 The addon keeps its original `BurgersGrimoire` folder so WoW can find your saved settings. Leave that folder name unchanged when installing an update.
 
-Use the WoW Forever version in the CurseForge app for automatic updates. If the listing is still awaiting approval, download [the 8.9.9 source](https://github.com/merchedits/BurgersGuides/archive/refs/tags/v8.9.9.zip) and copy **only the inner BurgersGrimoire folder** to `World of Warcraft/_forever_/Interface/AddOns/`. Restart the game. The folder directly inside AddOns should contain BurgersGrimoire.toc.
+Use the WoW Forever version in the CurseForge app for automatic updates. If you'd rather install manually, download [the 8.9.9 source](https://github.com/merchedits/BurgersGuides/archive/refs/tags/v8.9.9.zip) and copy **only the inner BurgersGrimoire folder** to `World of Warcraft/_forever_/Interface/AddOns/`. Restart the game, and make sure `BurgersGrimoire.toc` sits directly inside that folder.
 
-Click the purple tome on your minimap or type `/burger`. The journal detects your class and faction. Use **Switch** above your character to cycle between roles. Visit your bank once so stored gear counts toward your progress.
+Click the purple book on your minimap or type `/burger`. It detects your class and faction automatically, and you can click **Switch** above your character to cycle through roles. Visit your bank once so stored gear counts toward your progress.
 
-- **Dungeons** ranks runs by useful drops and unfinished tier quests. Hover a boss for a shorter list of items you still need.
-- **Best items** separates dungeon, Pre-raid, PvP and Endgame targets. Choose Pre-raid for a first raid and Endgame for selected raid drops.
-- **Enchants** shows your current enchant and recommends upgrades for each equipped item.
-- **Party** compares a group or target against the selected mode. Endgame targets count toward PvE and Pre-raid readiness. PvP scores only PvP picks.
-- **Reputations** shows progress and rewards. Open Merchant’s Favor to track both currency and standing.
-- **Tier sets** pairs each upgrade with its original piece. Select a quest step for directions.
-- **Vendors** shows what you still need to spend in Reals, Honor and battleground marks.
-- **Options → Action bars** lets you save your current buttons as a named preset and choose a preset for each spec. Type `/burger bars` to open it directly.
+- **Best items:** Click any slot on your character to check **PvE**, **Pre-raid**, **PvP** or **Endgame** picks.
+- **Dungeons:** Ranks level 60 runs by drops and unfinished tier quests you still need. Hover a boss to see what you want from them.
+- **Enchants:** Click equipped gear to see recommended enchants, alternatives, materials and vendor directions.
+- **Party:** Scan your group or inspect nearby players against the mode you pick. Endgame items count toward PvE and Pre-raid readiness, while PvP stays separate.
+- **Reputations:** Tracks faction progress and rewards, including The Watchers rings and Merchant’s Favor (balance and standing).
+- **Tier sets:** Pairs each Tier 0.5 upgrade with its base piece and walks through each quest step.
+- **Vendors:** Tracks remaining Reals, Honor, battleground marks and epic PvP upgrades.
+- **Options > Action bars:** Save your current buttons as named presets and assign one to each spec (or type `/burger bars`).
 
-Hold **Alt** on an item for more detail. A drop rate is the estimated chance per kill, before the group rolls. Unknown chances stay blank.
+Hold **Alt** on an item for more detail. Drop rates are rough estimates per kill before anyone rolls, and unknown rates stay blank. The addon never auto-rolls, buys, equips or disenchants anything for you.
 
 ### Supported guides
 
