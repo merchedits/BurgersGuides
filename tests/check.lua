@@ -84,6 +84,7 @@ function mt:Hide() self.visible=false self:Fire("OnHide") end
 function mt:IsOwned() return false end
 function mt:GetOwner() return nil end
 function mt:AddLine(s) table.insert(tipLines,s) end
+function mt:NumLines() return #tipLines end
 function mt:AddMessage(s) table.insert(messages,s) end
 function mt:GetItem() return "loot",self.link end
 UIParent=CreateFrame("UI")
@@ -94,7 +95,7 @@ ShoppingTooltip2=CreateFrame("Tooltip")
 DEFAULT_CHAT_FRAME=CreateFrame("Chat")
 AuctionFrame=CreateFrame("AH")
 UISpecialFrames,SlashCmdList,tinsert={},{},table.insert
-function UnitName() return "Testhero" end
+function UnitName() return "Aldric" end
 local class,faction=os.getenv("GRIMOIRE_CLASS") or "MAGE","Alliance"
 function UnitClass() return "Mage",class end
 function UnitFactionGroup() return faction end
@@ -184,14 +185,26 @@ end
 do
     local function showsRate(view,id)
         for _,r in ipairs(view.rows) do
-            if r.id==id and r.sub:find("~9.5% drop",1,true) then return true end
+            if r.id==id and r.sub:find("9.5% drop",1,true) and not r.sub:find("~",1,true) then return true end
         end
     end
     assert(showsRate(G.view(1,6,"i16686"),16686))
     assert(showsRate(G.view(1,6,"i226935"),16686))
     assert(showsRate(G.view(3,1),16686))
-    assert(hover(16686,true):find("~9.5% drop",1,true))
-    assert(not hover(16686):find("~9.5% drop",1,true))
+    assert(hover(16686,true):find("9.5% drop",1,true) and not hover(16686,true):find("~",1,true))
+    assert(not hover(16686):find("9.5% drop",1,true))
+    -- Dungeon Tier 0 drops should show "Tier 0" + drop % without "Save for stage" or duplicated set-swap text
+    local savedEq=equip
+    equip={[3]=272724,[5]=272722,[1]=272721,[7]=272723}
+    local strat=G.view(3,4)
+    local foundT0
+    for _,r in ipairs(strat.rows) do
+        if r.id==16687 then foundT0=r end
+        assert(not (r.sub and r.sub:find("Save for stage",1,true)),"Dungeon row should not say Save for stage")
+        assert(not (r.sub and r.sub:find("Lose ",1,true)),"Dungeon row should not duplicate set-swap Lose text")
+    end
+    assert(foundT0 and foundT0.sub:match("^%d+%.?%d*%% drop$") and foundT0.state:find("Tier 0",1,true),foundT0 and (foundT0.state.." / "..foundT0.sub) or "missing 16687")
+    equip=savedEq
     assert(not G.items[226935].dropLabel and not G.items[16683].dropLabel and not G.items[272411].dropLabel)
     local original,api=equip,C_CurrencyInfo
     equip={}
@@ -230,7 +243,7 @@ do
     C_CurrencyInfo=nil
     assert(not G.realsPlan().short and not G.honorPlan().short)
     GetMerchantNumItems,GetMerchantItemID,GetMerchantItemCostInfo,GetMerchantItemCostItem=nil,nil,nil,nil
-    G.db.offers,G.db.realSkip=nil,nil
+    G.db.offers,G.db.realPlans=nil,nil
     equip,C_CurrencyInfo=original,api
 end
 do
@@ -250,25 +263,66 @@ do
     local text=boss(1853)
     assert(text:find("Magister's Crown") and text:find("Alt") and select(2,text:gsub("Bonecreeper Stylus",""))==1)
     assert(boss(1853,true):find("Witchblade") and boss(1853,true):find("Headmaster") and boss(11070)=="")
+    local necklace=boss(10997)
+    assert(necklace:find("Nacreous Shell Necklace") and necklace:find("Pre%-raid #1") and necklace:find("|T22403:"))
+    assert(boss(10440):find("Tier 0") and boss(9030):find("Check set"))
+    -- Some unit frames only pass a token to SetUnit. A tooltip can rebuild without clearing.
+    tipLines={}
+    UnitGUID=function(token) assert(token=="target") return "Creature-0-1-329-0-10997-abc" end
+    GameTooltip:SetUnit("target")
+    GameTooltip:SetUnit("target")
+    assert(select(2,table.concat(tipLines):gsub("Nacreous Shell Necklace",""))==1)
+    tipLines={}
+    GameTooltip:SetUnit("target")
+    assert(table.concat(tipLines):find("Nacreous Shell Necklace"))
+    local previous=#tipLines
+    GameTooltipTextLeft2={GetText=function() return tipLines[2] end}
+    for j=1,previous do tipLines[j]="Other tooltip content" end
+    GameTooltip:SetUnit("target")
+    assert(table.concat(tipLines):find("Nacreous Shell Necklace"))
+    -- Another tooltip addon shifting lines above our heading must not trigger a duplicate block.
+    local shifted=#tipLines
+    table.insert(tipLines,1,"Addon header")
+    for j=1,#tipLines do _G["GameTooltipTextLeft"..j]={GetText=function() return tipLines[j] end} end
+    GameTooltip:SetUnit("target")
+    assert(#tipLines==shifted+1,"Shifted boss tooltip must stay deduplicated")
+    for j=1,#tipLines do _G["GameTooltipTextLeft"..j]=nil end
+    GameTooltipTextLeft2=nil
+    UnitGUID=nil
+    if unitPost then
+        unitPost(GameTooltip,true)
+        tipLines={}
+        TooltipUtil={GetDisplayedUnit=function() return "Boss","mouseover","Creature-0-1-329-0-10440-abc" end}
+        unitPost(GameTooltip,{})
+        assert(table.concat(tipLines):find("Magister's Leggings"))
+        TooltipUtil=nil
+        tipLines={}
+        unitPost(GameTooltip,{guid="Player-1-123"})
+        assert(#tipLines==0)
+    end
     G.db.bossTips=false
     assert(boss(1853)=="")
     G.db.bossTips=true
     -- Dire Maul has no Magister drops. A weak backup, a one-time reward
     -- and a second build should not all count as reasons to queue there.
-    local wrist,robe=equip[9],equip[5]
+    local wrist,robe,mainW=equip[9],equip[5],equip[16]
     equip[9],equip[5]=nil,14152
+    -- With hard BG rep gear hidden by default, Rod of the Ogre Magi is PvE #2 Staff (wanted alongside Sublime Wristguards).
+    assert(G.runStats(0)[7].count==2 and boss(14326):find("Sublime"))
+    equip[16]=13937
     assert(G.runStats(0)[7].count==1 and boss(14326):find("Sublime"))
     for _,place in ipairs({equip,bag,bank}) do
         local pos=place==equip and 9 or 226929
         place[pos]=place==equip and 226929 or 1
         assert(G.nextStage()==2)
-        assert(G.runStats(0)[7].count==0 and boss(14326)=="")
+        assert(G.runStats(0)[7].count==0 and boss(14326):find("No wanted drops"))
         assert(not G.rollLine(G.items[18497],true))
         assert(hover(18497):find("Sorcerer's Bindings") and not hover(18497):find("Keep"))
         assert(G.view(3,0).summary:find("1/8"))
         for _,r in ipairs(G.view(3,7).rows) do assert(not r.feature) end
         place[pos]=nil
     end
+    equip[16]=mainW
     bank[16683]=1
     assert(not G.rollLine(G.items[18497],true) and G.nextStage()==1)
     bank[16683]=nil
@@ -301,7 +355,7 @@ do
     local weapons=G.runStats(0,1)[1]
     assert(weapons.count==2 and weapons.slots==1 and weapons.score<=3)
     for _,id in ipairs(G.runs[scholo.name]) do bag[id]=1 end
-    assert(G.runStats(0)[1].score==0 and boss(1853)=="")
+    assert(G.runStats(0)[1].score==0 and boss(1853):find("No wanted drops"))
     bag={}
     local before=equip
     equip={[1]=16686,[3]=16689,[8]=16682}
@@ -406,13 +460,20 @@ C_Reputation={GetFactionDataByID=function(id)
     return {reaction=5,currentStanding=7400,nextReactionThreshold=9000}
 end}
 assert(select(2,G.reputation(G.reputations[1])):find("1600 to Honored"))
+do
+    local bar=G.repBarInfo(G.reputations[1])
+    assert(bar.goalPct==.5 and math.abs(bar.pct-(1+4400/6000)/4)<0.0001 and not bar.reached)
+    C_Reputation.GetFactionDataByID=function() return {reaction=8,currentStanding=42000} end
+    bar=G.repBarInfo(G.reputations[1])
+    assert(bar.pct==1 and bar.reached)
+end
 C_Reputation=nil
 local old=equip
 equip={[1]=272750,[3]=272753,[5]=272722,[7]=272723}
 assert(G.setCount("Premier")==2 and G.setCount("Field Marshal")==2)
 assert(G.change(G.items[226935]):find("20 Stamina") and not G.change(G.items[226935]):find("Blink"))
 equip[10]=272749
-assert(G.change(G.items[226935]):find("1.5s off Blink"))
+assert(G.change(G.items[226935]):find("Shorter Blink cooldown"))
 equip={[16]=22383,[17]=19315}
 local msg,tone=G.rollLine(G.items[13937],true)
 assert(tone=="caution" and msg:find("%-33"))
@@ -472,18 +533,21 @@ do
     for _,sample in ipairs({G.raidUsage.top,G.raidUsage.hyjal}) do
         for id,n in pairs(sample) do assert(G.items[id] and n>0 and n<=100) end
     end
-    assert(G.rank(G.items[13964],"Raid")==3 and G.rank(G.items[22253],"Raid")==2)
+    -- With hard BG rep gear off by default, Ironbark Staff is excluded from Raid weapons so Witchblade is #4.
+    assert(G.rank(G.items[13964],"Raid")==4 and G.rank(G.items[22253],"Raid")==2)
+    assert(G.rank(G.items[226929],"PvE")==1 and G.rank(G.items[226936],"PvE")==1)
+    assert(not G.rank(G.items[19595],"PvE") and not G.rank(G.items[20069],"PvE") and not G.rank(G.items[20070],"PvE"))
     assert(G.rank(G.items[22408],"PvE")==2 and G.rank(G.items[22408],"Raid")==2)
     assert(not row(G.view(1,1),13964).sub:find("top mages"))
     equip={[1]=226935,[3]=226936,[7]=226933}
     assert(G.rank(G.items[226930],"PvE")==1)
-    assert(G.view(1,12).summary:find("Sorcerer 4%-piece available"))
+    assert(G.view(1,12).summary=="")
     equip[10]=226930
-    assert(G.view(1,12).summary:find("Sorcerer 4%-piece active"))
+    assert(G.view(1,12).summary=="")
     assert(not G.sorcererDelta(G.items[13253]) and not G.rollLine(G.items[13253],true))
     equip[8]=226931
     assert(G.rank(G.items[13253],"PvE")==1)
-    assert(G.rank(G.items[226934],"Raid")==1 and G.view(7,13).summary:find("Sorcerer 6%-piece available"))
+    assert(G.rank(G.items[226934],"Raid")==1 and G.view(7,13).summary=="")
     equip[9]=226929
     local gloves=G.view(1,12)
     assert(row(gloves,226930).state:match("^#1") and row(gloves,13253).state:find("%-12 SP net"))
@@ -511,10 +575,10 @@ assert(not select(2,G.advice(G.items[13938])))
 bank[13938]=nil
 -- A hit-heavy raid piece cannot retire a dungeon target just by being epic.
 bag[278659],bag[280453],bag[279047]=1,1,1
-for _,id in ipairs({18405,13170,19595}) do assert(G.decision(G.items[id])=="gear",id) end
+for _,id in ipairs({18405,13170,226929}) do assert(G.decision(G.items[id])=="gear",id) end
 bag[278659],bag[280453],bag[279047]=nil,nil,nil
 assert(G.decision(G.items[11662])=="raid" and G.decision(G.items[22403])=="raid")
-assert(G.rank(G.items[20037],"PvE")==1 and not G.rank(G.items[22403],"PvE"))
+assert(G.rank(G.items[20037],"PvE")==1 and G.rank(G.items[22403],"PvE")==3)
 assert(G.rank(G.items[12543],"PvE")==1 and not G.rank(G.items[272406],"PvE"))
 bag[22433]=1
 assert(select(2,G.advice(G.items[13001])))
@@ -534,6 +598,17 @@ assert(hover(13968):find("Quest reward"))
 complete[84149]=true
 assert(G.basket(G.supplies[84149]).unknown==0 and G.nextStage()==2 and not select(2,G.advice(G.items[16683])))
 assert(G.view(4,2).rows[1].done and G.view(4,2).rows[3].done)
+for n,stage in ipairs(G.stages) do
+    for k=1,#stage.steps do
+        local v=G.view(4,n+1,"q"..n.."-"..k)
+        local rewards=false
+        for _,r in ipairs(v.rows) do
+            assert(not (r.link and r.link:match("^q%d+%-")),v.title)
+            if r.name=="Turn-ins and rewards" then rewards=true end
+        end
+        assert(rewards==(k==#stage.steps),v.title)
+    end
+end
 assert(G.view(4,2,"q1-1").rows[1].done and not G.view(4,3).rows[1].done)
 complete[8947]=true
 assert(G.basket(G.supplies[8947],G.done(8947)).unknown==0 and G.basket(G.supplies[8950]).unknown==2)
@@ -543,13 +618,19 @@ C_QuestLog.ReadyForTurnIn=function(id) return id==8967 end
 assert(G.step(G.stages[4].steps[4])=="Turn in" and G.nextStep(4)==4)
 C_QuestLog.ReadyForTurnIn=nil
 local token=G.items[279034]
+assert(token.source=="Ravus" and G.bossTargets(259905)[1].id==token.id)
+assert(G.power(17067)==21 and G.raidHit[280450]==1.2 and G.raidHit[280451]==1.1)
+assert(G.raidHit[278389]==1.6 and G.raidHit[278495]==1.1 and G.items[278495].source:find("Valdrus"))
 C_QuestLog.GetNumQuestLogEntries=function() return 2 end
 C_QuestLog.GetInfo=function(n) return {title=token.quest,isHeader=n==1} end
+assert(G.tokenStatus(token)=="On quest")
+C_QuestLog.GetInfo=function() error("Repeated quest scan without an update") end
 assert(G.tokenStatus(token)=="On quest")
 for _,r in ipairs(G.view(4,6).rows) do
     if r.id==token.id then assert(not r.done) end
 end
 C_QuestLog.GetInfo=function() return {title=token.quest,isHeader=true} end
+event("QUEST_LOG_UPDATE")
 assert(not G.tokenStatus(token))
 C_QuestLog.GetNumQuestLogEntries,C_QuestLog.GetInfo=nil,nil
 bag[280455]=1
@@ -589,9 +670,36 @@ do
     equip=original
 end
 do
-    assert(G.tabs[G.tabOrder[2]]=="Raid" and G.tabs[G.tabOrder[6]]=="Vendors")
+    assert(#G.tabOrder==7 and G.tabLabels[G.tabOrder[1]]=="Best items" and G.tabs[G.tabOrder[4]]=="Vendors" and G.tabs[G.tabOrder[7]]=="Party")
+    assert(#G.nav[8]==2 and G.nav[G.enchantPage]==G.gearNav)
+    -- Best items mode switcher (PvE / Raid / PvP)
+    local bestV=G.view(1,1)
+    assert(bestV.modes and #bestV.modes==4 and bestV.modes[4].label=="Endgame" and bestV.modes[1].label=="PvE" and bestV.modes[2].label=="Pre-raid" and bestV.modes[3].label=="PvP")
+    -- Merged Vendors PvP armor tab (Blue set | Epic upgrades)
+    G.pvpVendorMode="blue"
+    local vBlue=G.view(8,2)
+    assert(vBlue.modes and #vBlue.modes==2 and vBlue.modes[1].active and not vBlue.modes[2].active)
+    vBlue.modes[2].run()
+    local vEpic=G.view(8,2)
+    assert(vEpic.title:find("Epic upgrades",1,true) and vEpic.modes[2].active)
+    G.pvpVendorMode="blue"
+    -- Reputations: Argent Dawn rewards + visual repBar + The Watchers (2819) rings
+    local vAD=G.view(5,1)
+    assert(vAD.repBar and vAD.repBar.goal==6)
+    local adIds={}
+    for _,r in ipairs(vAD.rows) do if r.id then adIds[r.id]=true end end
+    assert(adIds[18172] and adIds[18173] and adIds[18182],"Argent Dawn must show Revered & Exalted shoulder mantles")
+    local wIdx=G.repByFaction[2819]
+    assert(wIdx,"The Watchers faction 2819 must be registered")
+    local vWatch=G.view(5,wIdx)
+    assert(vWatch.summary:find("8 Enchanted Thorium Bars",1,true))
+    assert(vWatch.repBar and vWatch.repBar.goal==8 and vWatch.pin==G.vendors[2819])
+    local wIds={}
+    for _,r in ipairs(vWatch.rows) do if r.id then wIds[r.id]=true end end
+    assert(wIds[275969] and wIds[275973] and wIds[275977] and wIds[275982],"Mage Watchers rings must all appear")
     bank[16687]=1
-    local legs=G.view(1,14).rows[3]
+    local legs
+    for _,r in ipairs(G.view(1,14).rows) do if r.id==16687 then legs=r end end
     assert(legs.id==16687 and legs.required and select(2,legs.state:gsub("Bank",""))==1,legs.state)
     bank[16687]=nil
     for mode=1,2 do
@@ -652,12 +760,21 @@ for _,fn in ipairs(timers) do fn() end
 timers,messages={},{}
 local sounds=0
 G.db.sound=true
-SOUNDKIT={IG_QUEST_LIST_OPEN=1}
-function PlaySound() sounds=sounds+1 end
+SOUNDKIT={IG_QUEST_LIST_OPEN=1,UI_EPICLOOT_TOAST=2}
+function PlaySound(kit) assert(kit==2) sounds=sounds+1 end
 loot={18727}
 event("LOOT_OPENED")
+local banner
+for _,f in ipairs(frames) do if f.visible and f.detail and f.label.text==G.name(18727) then banner=f end end
+assert(banner and banner.alpha<1 and banner.dy>-82)
+banner:Fire("OnUpdate",.09)
+local partial=banner.alpha
+assert(partial>.2 and partial<1)
 rolls[6]=18727
 event("START_LOOT_ROLL",6,45000)
+assert(banner.alpha==partial)
+banner:Fire("OnUpdate",.2)
+assert(banner.alpha==1 and banner.dy==-82 and not banner:GetScript("OnUpdate"))
 assert(#messages==1 and messages[1]:find(link(18727),1,true) and sounds==1)
 timers[1]()
 local function notice(name)
@@ -676,6 +793,7 @@ assert(notice(G.name(18727)))
 now=now+10
 event("CANCEL_LOOT_ROLL",6)
 assert(not notice(G.name(18727)))
+assert(not banner:IsShown() and not banner:GetScript("OnUpdate"))
 event("LOOT_CLOSED")
 event("LOOT_OPENED")
 assert(#messages==2 and sounds==2 and not notice(G.name(18727)))
@@ -701,6 +819,30 @@ do
     assert(notice(G.name(13937)) and notice(G.name(22433)) and #messages==before)
     for n=9,13 do event("CANCEL_LOOT_ROLL",n) end
     G.db.log=true
+end
+do
+    now=now+20
+    local n=sounds
+    bag[13938]=1
+    LOOT_ITEM_SELF="You receive loot: %s."
+    event("CHAT_MSG_LOOT","Someone receives loot: "..link(13938))
+    assert(sounds==n and not notice(G.name(13938)))
+    event("CHAT_MSG_LOOT","You receive loot: "..link(13938))
+    assert(notice(G.name(13938)):find("Looted") and sounds==n+1)
+    event("CHAT_MSG_LOOT","You receive loot: "..link(13938))
+    assert(sounds==n+1)
+    bag[13938]=nil
+    for _,id in ipairs({G.raid[1],G.items[G.raid[1]].reward,G.artisan[1]}) do
+        now=now+20
+        event("CHAT_MSG_LOOT","You receive loot: "..link(id))
+        assert(notice(G.name(id)):find("Endgame") and hover(id):find("Endgame"),id)
+    end
+    local time=0
+    debugprofilestop=function() time=time+12 return time end
+    event("LOOT_CLOSED")
+    G.command("perf")
+    assert(messages[#messages]:find("LOOT_CLOSED 12.00 ms",1,true))
+    debugprofilestop=nil
 end
 G.db.sound=false
 local prices={["14342"]=100099,["15407"]=5012}
@@ -757,6 +899,30 @@ for tab,nav in ipairs(G.nav) do
         checkView(v)
         for _,r in ipairs(v.rows) do if r.link then checkView(G.view(tab,k,r.link)) end end
     end
+end
+do
+    G.open(4,1)
+    local parent,step
+    for _,b in ipairs(frames) do
+        if b:IsVisible() and b.dest==9 then parent=b end
+        if b:IsVisible() and b.dest==4 then step=b end
+    end
+    assert(parent and step and step.label.text:find("Boots, leggings and shoulders"))
+    parent:Fire("OnClick")
+    assert(#G.view(4,9).rows==8 and step.dest~=4)
+    parent:Fire("OnClick")
+    assert(step.dest==4)
+    G.open(3,0)
+    G.frame:Fire("OnMouseWheel",-100)
+    local skipped=false
+    for _,b in ipairs(frames) do
+        if b:IsVisible() and b.data and b.data.grade and b.data.done then
+            assert(b.mark.text=="" and b.done:IsVisible())
+            assert(b.done.anchor=="CENTER" and b.done.x==b.mark and b.done.y=="CENTER")
+            skipped=true
+        end
+    end
+    assert(skipped,"Expected a completed dungeon in the overview")
 end
 do
     G.open(1,1)
@@ -816,12 +982,12 @@ do
         assert(G.dungeonHit(4):find("2%% short"))
         bonus=6.3
         buttons[16]:Fire("OnClick")
-        clickText("Raid")
+        clickText("Pre-raid")
         assert(buttons[16].selection:IsVisible())
         assert(not pcall(rowFor,"Budget") and not pcall(rowFor,"Spell hit"))
         assert(rowFor("Sageblade").data.displayState=="110 SP (+40)")
         assert(rowFor("Headmaster's Charge").data.displayState=="90 SP (+20)")
-        assert(rowFor("Ironbark Staff").data.description:find("2%% crit"))
+        assert(not pcall(rowFor,"Ironbark Staff"))
         equip[16],equip[17]=13937,nil
         event("PLAYER_EQUIPMENT_CHANGED")
         assert(rowFor("Sageblade").data.displayState=="94 SP alone")
@@ -833,6 +999,9 @@ do
             assert(v.title==title and v.foot:find("4.7%% to go"))
             local ids,count={},0
             for j,r in ipairs(v.rows) do
+                if r.section then
+                    assert(r.name==(count==0 and "Pre-raid picks" or "Alternatives") and (count==0 or count==3))
+                else
                 assert(r.id and not ids[r.id],title)
                 ids[r.id]=true
                 local item=G.items[r.id]
@@ -840,18 +1009,19 @@ do
                 assert(not (item.phase or item.token or item.raidVersion),item.name)
                 if not r.required then
                     count=count+1
-                    assert(G.rank(item,"Raid")==count and tonumber(r.state:match("^#(%d+)"))==count,item.name)
+                    assert(G.rank(item,"Raid")==count and tonumber(r.state:match("^#(%d+)"))==(count<=3 and count or nil),item.name)
                     if item.base then
                         assert(v.rows[j+1].required and v.rows[j+1].id==item.base)
                     end
                 end
+                end
             end
-            assert(count>=4 and (k~=1 or count>=15),title)
+            assert(count>=4 and (k~=1 or count>=12),title)
             if k==1 then assert(ids[13964] and ids[280082] and ids[22335]) end
         end
-        assert(hover(18405):find("Raid #1") and hover(272393):find("Raid #2") and hover(11662):find("Raid #3"))
+        assert(hover(18405):find("Pre%-raid #1") and hover(272393):find("Pre%-raid #2") and hover(11662):find("Pre%-raid #3"))
         assert(rowFor("Witchblade").data.description:find("15%% of top Arcane mages"))
-        assert(not rowFor("Ironbark Staff").data.description:find("top mages"))
+        assert(not pcall(rowFor,"Ironbark Staff"))
         clickText("Witchblade")
         local figures=rowFor("Raid usage").data.sub
         assert(figures:find("15%% of 195") and figures:find("21.4%% of 5195"))
@@ -864,7 +1034,7 @@ do
         assert(rowFor("Star of Mystaria").data.sub:find("1.3%% hit"))
         clickText("PvE")
         assert(buttons[2].selection:IsVisible() and rowFor("Arcane Crystal Pendant").data.badge=="1")
-        clickText("Raid")
+        clickText("Pre-raid")
         assert(buttons[2].selection:IsVisible())
         bonus=11
         assert(G.hitChanged())
@@ -898,7 +1068,8 @@ do
     assert(buttons[18].selection:IsVisible() and rowFor("Bonecreeper Stylus"))
     buttons[18]:Fire("OnClick")
     assert(not buttons[18].selection:IsVisible())
-    clickText("All runs")
+    assert(not pcall(rowFor,"All runs"))
+    clickText("< Back")
     buttons[18]:Fire("OnClick")
     clickText("Scholomance")
     local wand=rowFor("Bonecreeper Stylus")
@@ -980,14 +1151,38 @@ do
     clickText("Disenchant estimates")
     assert(not G.db.de)
     clickText("Disenchant estimates")
-    clickText("Loot")
+    clickText("Journal & Loot")
+    local settings=G.view(6,1)
+    assert(#settings.rows==7 and settings.rows[7].preview)
+    for _,label in ipairs({"Minimap button","Hard BG rep gear","Show drop notices","Alert sound","Chat reminders","Situational drops"}) do
+        local option=assert(rowFor(label).data.option)
+        local original=G.db[option]
+        clickText(label)
+        assert(G.db[option]==not original)
+        clickText(label)
+        assert((not G.db[option])==(not original))
+    end
+    assert(not pcall(rowFor,"Move the journal") and not pcall(rowFor,"Stored gear"))
 end
 local check=rowFor("Show drop notices")
 assert(check.icon.asset:find("CheckBox%-Up") and check.check:IsVisible())
 clickText("Show drop notices")
 assert(not G.db.alerts and not check.check:IsVisible() and check.icon:IsVisible())
 clickText("Show drop notices")
-clickText("Close")
+do
+    local cog
+    for _,f in ipairs(frames) do
+        if f:IsVisible() and f.icon and f.icon.asset=="Interface\\Buttons\\UI-OptionsButton" then cog=f break end
+    end
+    assert(cog and cog.under:IsVisible(),"Options cog button should be visible and highlighted on Options page")
+    cog:Fire("OnClick","LeftButton")
+    assert(G.frame:IsShown() and not cog.under:IsVisible(),"Clicking Options cog while on Options should return to previous page")
+    G.frame:Hide()
+    G.openOptions()
+    assert(G.frame:IsShown() and cog.under:IsVisible())
+    cog:Fire("OnClick","LeftButton")
+    assert(not G.frame:IsShown(),"Clicking Options cog with no prior page should close the journal")
+end
 G.command("tier")
 clickText("An Earnest Proposition")
 BurgersGrimoireMinimapButton:Fire("OnClick","RightButton")
@@ -1026,10 +1221,14 @@ G.open(4,4)
 WorldMapFrame=CreateFrame("Frame")
 function OpenWorldMap(id) WorldMapFrame.mapID=id WorldMapFrame:Show() end
 clickText("Anthion's Strange Request")
+assert(G.frame:IsShown() and rowFor("Objective") and not WorldMapFrame.mapID)
+for _,b in ipairs(frames) do
+    if b:IsVisible() and b.data and b.data.pin and b.data.pin[1]==1423 then b:Fire("OnClick") break end
+end
 assert(WorldMapFrame.mapID==1423 and pin.uiMapID==1423 and not G.frame:IsShown())
 WorldMapFrame:Hide()
 assert(G.frame:IsShown())
-rowFor("Anthion's Strange Request").more:Fire("OnClick")
+assert(rowFor("Objective"))
 AuctionFrame:Hide()
 assert(G.searchAH(basket.missing):find("Open"))
 AuctionFrame:Show()
@@ -1132,7 +1331,7 @@ do
     q,vendor,prices["14344"]=2,1000,50000
     assert(hover(19108,true):find("One%-time"))
     bag[19108]=nil
-    assert(G.view(1,1).rows[6].sub:find("88 SP") and G.view(2,1).rows[6].sub:find("74 SP"))
+    assert(G.view(1,1).rows[6].sub:find("90 SP") and G.view(2,1).rows[6].sub:find("90 SP"))
     cl=2
     assert(hover(id):find("75%%  1%-2 Greater Eternal Essence"))
     cl=4
@@ -1298,11 +1497,60 @@ do
     bag[13938]=1
     event("BAG_UPDATE_DELAYED")
     assert(rowFor("Bonecreeper Stylus").data.recent and G.consumeFlash(13938) and not G.consumeFlash(13938))
-    clickText("Hide completed")
-    for _,r in ipairs(G.view(1,3).rows) do assert(not r.done) end
-    clickText("Show completed")
+    assert(not pcall(rowFor,"Hide completed"))
+    G.db.hideDone=true
+    assert(rowFor("Bonecreeper Stylus").data.done)
+    G.db.hideDone=false
     now=now+181
     assert(not G.isRecent(13938))
 end
 dofile("tests/bars.lua")(G,barFrame,clickText,rowFor)
+-- 8.9.4 safety checks: withPass cleanup on error & minimized window resize safety
+do
+    local ok=pcall(G.withPass,function() error("boom") end)
+    assert(not ok and not G.pass,"withPass must clear G.pass even after an error")
+    local ow,oh=UIParent:GetWidth(),UIParent:GetHeight()
+    UIParent:SetSize(0,0)
+    G.resize()
+    UIParent:SetSize(ow,oh)
+    G.resize()
+end
+-- 8.9.5 checks: Mage Tier 0.5 Wrists/Shoulders #1 in PvE & Hard BG rep gear toggle
+do
+    assert(not G.db.bgRep,"Hard BG rep gear should default to Off")
+    -- Wrists PvE default: #1 Sorcerer's Bindings, #2 Sublime Wristguards, #3 Runecloth Cuffs; Dryad's hidden even from Alternatives
+    local wOff=G.view(1,11)
+    assert(wOff.rows[2].id==226929 and wOff.rows[2].state:match("^#1"))
+    for _,r in ipairs(wOff.rows) do assert(r.id~=19595,"WSG Exalted wrists must be hidden when Hard BG rep gear is Off") end
+    -- Shoulders PvE default: #1 Sorcerer's Mantle
+    assert(G.rank(G.items[226936],"PvE")==1)
+    -- Hard BG rep stays visible in PvP and Reputations while Off
+    assert(G.rank(G.items[20069],"PvP")==2)
+    -- 8.9.6 checks: Arcane PvP Wand, Ring and Staff no longer favor stale zero-SP/lower-SP picks
+    assert(G.rank(G.items[22408],"PvP")==1 and G.rank(G.items[13938],"PvP")==2 and G.rank(G.items[287036],"PvP")==3)
+    assert(G.rank(G.items[22433],"PvP")==1 and G.rank(G.items[22339],"PvP")==2 and G.rank(G.items[272406],"PvP")==3)
+    assert(G.rank(G.items[13937],"PvP")==1 and G.rank(G.items[19102],"PvP")==3)
+    assert(not G.items[19325],"Mage should not list melee Attack Power Don Julio's Band")
+    local wsgPage=G.view(5,4)
+    local hasDryad=false
+    for _,r in ipairs(wsgPage.rows) do if r.id==19595 then hasDryad=true end end
+    assert(hasDryad,"Reputations tab must still show WSG rewards when Hard BG rep gear is Off")
+    -- AV stays on while Hard BG rep gear is Off
+    assert(G.rank(G.items[19315],"PvE")==1 and G.rank(G.items[19315],"Raid")==1)
+    -- Toggle Hard BG rep gear On via Options > Journal & Loot
+    G.open(6,1)
+    clickText("Hard BG rep gear")
+    assert(G.db.bgRep==true)
+    assert(G.rank(G.items[19595],"PvE")==2 and G.rank(G.items[226929],"PvE")==1)
+    assert(G.rank(G.items[20069],"PvE")==1 and G.rank(G.items[20070],"PvE")==3)
+    assert(G.rank(G.items[13964],"Raid")==5 and G.rank(G.items[20069],"Raid")==2)
+    assert(G.rank(G.items[22752],"PvE")==3 and G.rank(G.items[22752],"Raid")==3)
+    G.open(G.raidPage,1)
+    assert(rowFor("Ironbark Staff").data.description:find("2%% crit") and not rowFor("Ironbark Staff").data.description:find("top mages"))
+    -- Toggle back Off and verify immediate cleanup
+    G.open(6,1)
+    clickText("Hard BG rep gear")
+    assert(G.db.bgRep==false)
+    assert(not G.rank(G.items[19595],"PvE") and not G.rank(G.items[20069],"Raid") and G.rank(G.items[13964],"Raid")==4)
+end
 print("Passed: dual spec bars, Moonwell model and controls, raid slot rankings and hit, dungeon rankings, boss hovers, set swaps, recent items, gear, tier chain, alerts, tooltips, shopping, journal, disenchant estimates, minimap. Tooltip mode: "..(post and "processor" or "classic"))

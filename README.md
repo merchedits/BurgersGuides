@@ -4,32 +4,36 @@
 
 A level 60 gear journal for **WoW Forever**. Find a dungeon worth running, see what a boss can drop for your build and check which tier piece to keep for the next turn-in.
 
-[CurseForge](https://www.curseforge.com/wow/addons/burgers-grimoire) · [Player guide](BurgersGrimoire/Read%20me.txt) · [How gear is ranked](docs/Research-8.0.md) · [8.0.0 release notes](docs/Changes-8.0.0.md)
+[CurseForge](https://www.curseforge.com/wow/addons/burgers-grimoire) · [Player guide](BurgersGrimoire/Read%20me.txt) · [How gear is ranked](docs/Research-8.0.md) · [Fire and Frost](docs/Research-8.1.md) · [Raid and dungeon comparison](docs/Research-8.4.md) · [December gear checks](docs/Research-8.9.9.md) · [Enchants](docs/Research-8.8.md) · [8.9.9 release notes](docs/Changes-8.9.9.md)
 
 ## Getting started
 
 The addon keeps its original `BurgersGrimoire` folder so WoW can find your saved settings. Leave that folder name unchanged when installing an update.
 
-Use the WoW Forever version in the CurseForge app for automatic updates. If the listing is still awaiting approval, download [the 8.0.0 source](https://github.com/merchedits/BurgersGuides/archive/refs/tags/v8.0.0.zip) and copy **only the inner BurgersGrimoire folder** to `World of Warcraft/_forever_/Interface/AddOns/`. Restart the game. The folder directly inside AddOns should contain BurgersGrimoire.toc.
+Use the WoW Forever version in the CurseForge app for automatic updates. If the listing is still awaiting approval, download [the 8.9.9 source](https://github.com/merchedits/BurgersGuides/archive/refs/tags/v8.9.9.zip) and copy **only the inner BurgersGrimoire folder** to `World of Warcraft/_forever_/Interface/AddOns/`. Restart the game. The folder directly inside AddOns should contain BurgersGrimoire.toc.
 
-Click the purple tome on your minimap or type `/burger`. The journal detects your class and faction. Select **Change role** below your character where available. Visit your bank once so stored gear counts toward your progress.
+Click the purple tome on your minimap or type `/burger`. The journal detects your class and faction. Use **Switch** above your character to cycle between roles. Visit your bank once so stored gear counts toward your progress.
 
 - **Dungeons** ranks runs by useful drops and unfinished tier quests. Hover a boss for a shorter list of items you still need.
-- **PvE, Raid and PvP** show separate rankings for each slot. Raid focuses on gear to bring into raids. For drops inside the raid, open **Tier sets → Raid boss loot**.
+- **Best items** separates dungeon, Pre-raid, PvP and Endgame targets. Choose Pre-raid for a first raid and Endgame for selected raid drops.
+- **Enchants** shows your current enchant and recommends upgrades for each equipped item.
+- **Party** compares a group or target against the selected mode. Endgame targets count toward PvE and Pre-raid readiness. PvP scores only PvP picks.
+- **Reputations** shows progress and rewards. Open Merchant’s Favor to track both currency and standing.
 - **Tier sets** pairs each upgrade with its original piece. Select a quest step for directions.
 - **Vendors** shows what you still need to spend in Reals, Honor and battleground marks.
+- **Options → Action bars** lets you save your current buttons as a named preset and choose a preset for each spec. Type `/burger bars` to open it directly.
 
 Hold **Alt** on an item for more detail. A drop rate is the estimated chance per kill, before the group rolls. Unknown chances stay blank.
 
 ### Supported guides
 
-Both Alliance and Horde have the same 20 profile choices across nine classes. Changing talents keeps your chosen guide.
+Both Alliance and Horde have the same 22 profile choices across nine classes. Changing talents keeps your chosen guide.
 
 | Class | Gear profiles |
 | --- | --- |
 | Druid | Restoration, Bear, Cat, Balance |
 | Hunter | Ranged |
-| Mage | Arcane |
+| Mage | Arcane, Fire, Frost |
 | Paladin | Holy, Protection, Retribution |
 | Priest | Healing, Shadow |
 | Rogue | Combat, Daggers |
@@ -51,6 +55,9 @@ Run these offline checks from the repository root with Lua 5.1. They simulate Wo
 lua5.1 tests/check.lua BurgersGrimoire
 LEGACY=1 lua5.1 tests/check.lua BurgersGrimoire
 GRIMOIRE_CLASS=WARRIOR lua5.1 tests/check.lua BurgersGrimoire
+lua5.1 tests/audit830.lua BurgersGrimoire
+lua5.1 tests/enchants.lua BurgersGrimoire
+lua5.1 tests/inspect.lua BurgersGrimoire
 sh tests/classes.sh
 LEGACY=1 sh tests/classes.sh
 ```

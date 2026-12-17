@@ -55,20 +55,79 @@ return function(G,barFrame,clickText,rowFor)
         fire("ACTIONBAR_SLOT_CHANGED",slot)
         setCursor(old)
     end
-    local db=G.db.sharedBars
+    local db=G.db.barPresets
+    local function input()
+        for _,f in ipairs(G.frame.children) do
+            if f.input and f.input:IsVisible() then return f.input end
+        end
+        error("Missing preset name field")
+    end
+    local function save(name)
+        clickText("Save preset")
+        local box=input()
+        assert(box:HasFocus())
+        box:SetText(name)
+        box:Fire("OnEnterPressed")
+    end
+    -- PvE and PvP are also top-level journal tabs.
+    local function presetRow(name)
+        for _,child in ipairs(G.frame.children) do
+            if child.kind=="ScrollFrame" then
+                for _,row in ipairs(child.content.children) do
+                    if row:IsVisible() and row.data and row.data.barAction=="select" and row.data.name==name then return row end
+                end
+            end
+        end
+        error("Missing preset "..name)
+    end
+    local function selectPreset(spec,name)
+        clickText(spec)
+        if db.saved[name] then presetRow(name):Fire("OnClick") else clickText(name) end
+    end
     swap(2) tick() tick() swap(1)
-    assert(not db.on and writes==0)
+    assert(not next(db.assigned) and writes==0)
     G.command("bars")
     combat=true
-    clickText("Share these action bars")
-    assert(not db.on)
+    clickText("Save preset")
+    assert(not pcall(input) and not next(db.saved))
     combat=false
-    clickText("Share these action bars")
-    assert(db.on and writes==0 and db.original[1][1].id==116)
-    assert(rowFor("Shared action bars"))
-    -- An edit on the initial spec must never rewrite its original backup.
+    clickText("Save preset")
+    local field=input()
+    field:SetText("  ")
+    clickText("Save")
+    assert(not next(db.saved) and input()==field)
+    field:SetText("|cff123456")
+    clickText("Save")
+    assert(not next(db.saved))
+    field:SetText("No preset")
+    clickText("Save")
+    assert(not next(db.saved) and input()==field)
+    field:SetText("Raiding")
+    G.render()
+    assert(input():GetText()=="Raiding")
+    field:Fire("OnEscapePressed")
+    assert(not field:HasFocus() and not next(db.saved))
+    save("  PvE  ")
+    assert(writes==0 and db.assigned[1]=="PvE" and not db.assigned[2])
+    assert(rowFor("Primary spec").data.current and rowFor("Primary spec").data.sub=="PvE")
+    assert(rowFor("Secondary spec").data.sub=="No preset")
     C_Spell.PickupSpell(2136) PlaceAction(1) ClearCursor()
-    assert(db.layout[1].id==2136 and db.original[1][1].id==116)
+    assert(db.saved.PvE[1].id==116)
+    save("pve")
+    clickText("Cancel")
+    assert(db.saved.PvE[1].id==116)
+    save("PvE")
+    clickText("Replace saved buttons")
+    assert(db.saved.PvE[1].id==2136)
+    -- A second spec without an assignment still uses its own bars.
+    swap(2) tick() tick()
+    assert(bars[2][1][2]==133 and not db.original[2])
+    save("PvP")
+    assert(db.assigned[1]=="PvE" and db.assigned[2]=="PvP")
+    swap(1) tick() tick()
+    local before=writes
+    selectPreset("Secondary spec","PvE")
+    assert(writes==before and db.assigned[2]=="PvE")
     macroNames[1],macroNames[2]="Unrelated","Burst"
     swap(2)
     combat=true tick() tick()
@@ -84,36 +143,74 @@ return function(G,barFrame,clickText,rowFor)
     assert(bars[2][1][2]==2136 and bars[2][2][2]==122 and bars[2][3][2]==2)
     assert(bars[2][4][2]==123 and not bars[2][13] and bars[2][145][2]==0 and bars[2][180][2]==882)
     assert(bars[2][73][2]==99 and bars[2][121][2]==99 and bars[2][72][2]==10)
-    assert(not cursor and db.layout[2].id==12042)
+    assert(not cursor and db.saved.PvE[2].id==12042)
     PickupAction(61) PlaceAction(62)
     PickupAction(4) ClearCursor()
-    assert(db.layout[61]==false and db.layout[62].id==1953 and db.layout[4]==false)
-    -- Automatic game changes cannot overwrite the source.
-    bars[2][1]=nil
-    fire("ACTIONBAR_SLOT_CHANGED",1)
+    assert(db.saved.PvE[61].id==1953 and db.saved.PvE[62]==false and db.saved.PvE[4].id==123)
     swap(1) tick() tick()
-    assert(bars[1][1][2]==2136 and bars[1][2][2]==12042 and not bars[1][4])
-    assert(bars[1][62][2]==1953 and not bars[1][61] and bars[1][72][1]=="flyout")
-    -- A failed placement stops deletions. Retrying is safe.
-    block=1 swap(2) tick() tick()
-    assert(not cursor and not bars[2][1] and G.view(6,4).foot:find("retry"))
-    block=nil clickText("Apply shared bars")
-    assert(bars[2][1][2]==2136 and db.original[2][1].id==133)
-    clickText("Secondary backup")
-    clickText("Keep current buttons")
-    assert(db.on)
-    clickText("Secondary backup")
-    clickText("Restore original bars?")
-    assert(not db.on and bars[2][1][2]==133 and bars[2][61][2]==77 and not bars[2][62])
-    assert(bars[2][13][2]==10 and not bars[2][180] and bars[2][72][2]==10)
+    assert(bars[1][61][2]==1953 and bars[1][4][2]==123 and not bars[1][62])
+    -- Rapid swaps cancel the queued layout for the old talent group.
+    swap(2) tick() swap(1) tick() tick()
+    assert(bars[2][62] and bars[1][1][2]==2136)
+    swap(2) tick() tick()
+    -- A failed placement must not cause later deletions or claim a new selection.
+    block=1 selectPreset("Secondary spec","PvP")
+    assert(db.assigned[2]=="PvE" and bars[2][4] and not cursor)
+    block=nil presetRow("PvP"):Fire("OnClick")
+    assert(db.assigned[2]=="PvP" and bars[2][1][2]==133 and not bars[2][4])
+    assert(bars[2][61][2]==55 and db.original[2][61].id==77)
+    selectPreset("Secondary spec","Original bars")
+    clickText("Cancel")
+    assert(db.assigned[2]=="PvP")
+    selectPreset("Secondary spec","Original bars")
+    clickText("Restore original bars")
+    assert(not db.assigned[2] and bars[2][61][2]==77)
+    assert(db.assigned[1]=="PvE" and bars[2][13][2]==10)
+    selectPreset("Primary spec","No preset")
+    assert(not next(db.assigned))
+    clickText("Primary spec")
+    presetRow("PvP").more:Fire("OnClick")
+    clickText("Cancel")
+    assert(db.saved.PvP)
+    clickText("Primary spec")
+    presetRow("PvP").more:Fire("OnClick")
+    clickText("Delete preset")
+    assert(not db.saved.PvP and db.saved.PvE)
+    clickText("Save preset")
     swap(1) tick() tick()
-    clickText("Primary backup")
-    clickText("Restore original bars?")
-    assert(bars[1][1][2]==116 and bars[1][61][2]==1953 and bars[1][4][2]==123)
-    assert(not bars[1][62] and not db.on)
-    clickText("Share these action bars")
-    swap(2) tick()
-    clickText("Shared action bars")
-    tick()
-    assert(not db.on and bars[2][1][2]==133)
+    assert(not pcall(input) and not next(db.assigned))
+    -- Migrate the old shared layout and both first backups without writing
+    -- on login or changing the stored snapshot on the next drag.
+    local old={on=true,layout=db.saved.PvE,original=db.original}
+    G.db.sharedBars,G.db.barPresets=old,nil
+    before=writes
+    G.initBars()
+    fire("PLAYER_ENTERING_WORLD",true,false) tick() tick()
+    db=G.db.barPresets
+    assert(not G.db.sharedBars and db.assigned[1]=="Shared layout" and db.assigned[2]=="Shared layout")
+    assert(db.original[2][61].id==77 and writes==before)
+    selectPreset("Secondary spec","No preset")
+    G.initBars()
+    assert(G.db.barPresets==db and db.assigned[1]=="Shared layout" and not db.assigned[2])
+    -- A previously disabled link must stay disabled on upgrade.
+    old.on=false
+    G.db.sharedBars,G.db.barPresets=old,nil
+    G.initBars()
+    swap(2) tick() tick()
+    assert(not next(G.db.barPresets.assigned) and G.db.barPresets.saved["Shared layout"] and writes==before)
+    -- Duplicate-named macros (e.g. " ") must be left untouched rather than corrupted, and global override bars must block writes.
+    db=G.db.barPresets
+    swap(1) tick() tick()
+    GetNumMacros=function() return 2,1 end
+    macroNames[1],macroNames[2],macroNames[121]="Burst"," "," "
+    bars[1][5]={"macro",2,"spell"}
+    bars[1][6]={"macro",121,"spell"}
+    bars[2][5]={"spell",116}
+    save("DupTest")
+    assert(db.saved.DupTest[5]==nil and db.saved.DupTest[6]==nil,"Ambiguous duplicate-named macros must stay unmanaged")
+    HasOverrideActionBar=function() return true end
+    local wBefore=writes
+    selectPreset("Primary spec","DupTest")
+    assert(writes==wBefore,"Global HasOverrideActionBar must block bar writes")
+    HasOverrideActionBar,GetNumMacros=nil,nil
 end
